@@ -31,7 +31,33 @@ export function initAnimations() {
   }
 
   initStackCover();
+  initDirectionsTitle();
   initDirectionsSlider();
+}
+
+function initDirectionsTitle() {
+  const title = document.querySelector(".directions__title");
+  const main = document.querySelector(".directions__main");
+  if (!title || !main) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!desktopPin()) return;
+
+  gsap.fromTo(
+    title,
+    { opacity: 1 },
+    {
+      opacity: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: main,
+        start: "top bottom",
+        end: "top top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    },
+  );
 }
 
 function initStackCover() {

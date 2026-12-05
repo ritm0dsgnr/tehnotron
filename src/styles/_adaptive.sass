@@ -87,18 +87,21 @@
   .stats__label
     font-size: 2.4rem
 
-  .directions
-    padding-top: 34.3rem
+  .directions__intro
+    min-height: 58.3rem
+
+  .directions__main
     padding-bottom: 8.9rem
 
   .directions__more
-    width: 16.4rem
-    height: 2.5rem
-    margin-top: 6rem
+    margin-top: 1rem
+
+    &::before
+      width: 40rem
+      height: 6rem
 
   .directions__title
     font-size: 5rem
-    margin-bottom: 6rem
 
   .directions__stage
     grid-template-columns: 57.3rem 1fr
@@ -939,19 +942,22 @@
   .stats__label
     font-size: 2rem
 
-  .directions
-    padding-top: 61.8rem
+  .directions__intro
+    min-height: 47.4rem
+
+  .directions__main
     padding-bottom: 8rem
 
   .directions__title
     font-size: 5rem
     max-width: 82.4rem
-    margin-bottom: 6rem
 
   .directions__more
-    width: 16.4rem
-    height: 2.5rem
-    margin-top: 6rem
+    margin-top: 1rem
+
+    &::before
+      width: 40rem
+      height: 6rem
 
   .directions__stage
     grid-template-columns: 1fr 1fr
@@ -1972,15 +1978,25 @@
     font-size: 2.1rem
     line-height: 2.1rem
 
-  .directions
-    padding-top: 30.8rem
+  .directions__intro
+    position: relative
+    top: auto
+    height: auto
+    min-height: 0
+    padding: 8rem 0 4rem
+    pointer-events: auto
+
+  .directions__intro .container
+    height: auto
+
+  .directions__main
     padding-bottom: 13rem
 
   .directions__title
     font-size: 3.2rem
     line-height: 1.3
     max-width: 32.3rem
-    margin-bottom: 30.8rem
+    margin-bottom: 4rem
     text-align: center
     margin-left: auto
     margin-right: auto
@@ -2079,11 +2095,13 @@
     align-self: flex-start
 
   .directions__more
-    width: 14.4rem
-    height: 2rem
-    margin-top: 10rem
+    margin-top: 1rem
     font-size: 1.4rem
-    line-height: 1.2
+    line-height: 1.8rem
+
+    &::before
+      width: 20rem
+      height: 4rem
 
     span
       padding-bottom: 0.2rem

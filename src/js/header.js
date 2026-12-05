@@ -1,3 +1,5 @@
+import { getLenis } from "./smooth.js";
+
 export function initHeader() {
   const header = document.querySelector("[data-header]");
   if (!header) return;
@@ -8,12 +10,20 @@ export function initHeader() {
   const closeBtns = drawer ? [...drawer.querySelectorAll("[data-menu-close]")] : [];
   const drawerLinks = drawer ? [...drawer.querySelectorAll("a")] : [];
   const mq = window.matchMedia("(max-width: 1440px)");
-  const solidAfter = () => Math.min(window.innerHeight * 0.35, 280);
+  const isOver = header.classList.contains("header--over");
+  // Over hero: solid only after leaving the dark first screen.
+  // Other pages: earlier solid threshold.
+  const solidOn = () =>
+    isOver ? window.innerHeight * 0.9 : Math.min(window.innerHeight * 0.35, 280);
+  const solidOff = () => (isOver ? 120 : Math.max(120, solidOn() - 80));
   let lastY = 0;
-  let ticking = false;
   let closeTimer = 0;
   let allowHide = false;
   let menuOpen = false;
+  let solid = false;
+  let hidden = false;
+  let dir = 0;
+  let dirTravel = 0;
 
   const closeAll = () => {
     megaItems.forEach((item) => item.classList.remove("is-open"));
@@ -32,13 +42,21 @@ export function initHeader() {
     closeTimer = window.setTimeout(closeAll, 180);
   };
 
+  const syncSolidClass = () => {
+    // Don't retint while hidden — whole bar must slide as one painted block.
+    if (hidden) return;
+    header.classList.toggle("is-scrolled", solid);
+  };
+
   const setMenu = (open) => {
     if (!drawer || !openBtn) return;
     menuOpen = open;
     openBtn.setAttribute("aria-expanded", open ? "true" : "false");
     document.documentElement.classList.toggle("is-menu-open", open);
     header.classList.toggle("is-menu-open", open);
+    hidden = false;
     header.classList.remove("is-hidden");
+    syncSolidClass();
 
     if (open) {
       closeAll();
@@ -57,15 +75,40 @@ export function initHeader() {
     openBtn.focus();
   };
 
-  const show = (y = window.scrollY) => {
-    header.classList.remove("is-hidden");
-    header.classList.toggle("is-scrolled", y > solidAfter());
-    lastY = y;
+  const applySolid = (y) => {
+    if (solid) {
+      if (y < solidOff()) solid = false;
+    } else if (y > solidOn()) {
+      solid = true;
+    }
+    syncSolidClass();
   };
 
-  const onScroll = () => {
-    const y = window.scrollY;
+  const reveal = () => {
+    if (!hidden) return;
+    hidden = false;
+    // Same frame: slide in + tint — all props share var(--t).
+    header.classList.toggle("is-scrolled", solid);
+    header.classList.remove("is-hidden");
+  };
 
+  const conceal = () => {
+    if (hidden) return;
+    hidden = true;
+    // Keep paint; only transform runs while .is-hidden.
+    header.classList.add("is-hidden");
+    closeAll();
+  };
+
+  const show = (y) => {
+    reveal();
+    applySolid(y);
+    lastY = y;
+    dir = 0;
+    dirTravel = 0;
+  };
+
+  const onScroll = (y) => {
     if (menuOpen) {
       show(y);
       return;
@@ -77,47 +120,64 @@ export function initHeader() {
     }
 
     const delta = y - lastY;
-    if (Math.abs(delta) < 4) {
-      header.classList.toggle("is-scrolled", y > solidAfter());
+    lastY = y;
+    applySolid(y);
+
+    if (header.classList.contains("is-mega")) {
+      reveal();
+      dir = 0;
+      dirTravel = 0;
       return;
     }
 
-    const goingDown = delta > 0;
-    const past = y > 40;
-    const solid = y > solidAfter();
-
-    if (header.classList.contains("is-mega")) {
-      header.classList.remove("is-hidden");
-      header.classList.toggle("is-scrolled", solid);
-    } else if (goingDown && past) {
-      header.classList.add("is-hidden");
-      header.classList.toggle("is-scrolled", solid);
-      closeAll();
-    } else {
-      header.classList.remove("is-hidden");
-      header.classList.toggle("is-scrolled", solid);
+    if (y <= 40) {
+      reveal();
+      dir = 0;
+      dirTravel = 0;
+      return;
     }
 
-    lastY = y;
+    if (Math.abs(delta) < 1) return;
+
+    const nextDir = delta > 0 ? 1 : -1;
+    if (nextDir !== dir) {
+      dir = nextDir;
+      dirTravel = Math.abs(delta);
+    } else {
+      dirTravel += Math.abs(delta);
+    }
+
+    if (dirTravel < 24) return;
+
+    if (dir === 1 && y > 80) conceal();
+    else if (dir === -1) reveal();
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        onScroll();
-        ticking = false;
-      });
-    },
-    { passive: true },
-  );
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.on("scroll", ({ scroll }) => {
+      onScroll(scroll);
+    });
+  } else {
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          onScroll(window.scrollY);
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+  }
 
   const armHide = () => {
     if (allowHide) return;
     allowHide = true;
-    lastY = window.scrollY;
+    lastY = lenis ? lenis.scroll : window.scrollY;
     header.classList.add("is-ready");
   };
 
@@ -173,7 +233,7 @@ export function initHeader() {
     "load",
     () => {
       requestAnimationFrame(() => {
-        show(window.scrollY);
+        show(lenis ? lenis.scroll : window.scrollY);
       });
     },
     { once: true },

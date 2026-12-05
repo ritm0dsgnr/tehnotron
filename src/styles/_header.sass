@@ -17,12 +17,19 @@
   color: var(--color-white)
   background: transparent
   border-bottom: 0.1rem solid transparent
+  transition: background-color var(--t), color var(--t), border-color var(--t)
 
 .header--over.is-ready
   transition: transform var(--t), background-color var(--t), color var(--t), border-color var(--t)
 
+// While leaving the screen, only slide — keep current paint so the bar is one block.
 .header--over.is-ready.is-hidden
   transition: transform var(--t)
+
+// Same timing; color comes from header, children only fade on hover.
+.header a,
+.header button
+  transition: opacity var(--t)
 
 .header--solid,
 .header--over.is-scrolled,
@@ -54,7 +61,7 @@ body:has(.header--solid)
 
 .header__brand
   display: flex
-  align-items: flex-start
+  align-items: center
   gap: 5rem
   flex-shrink: 0
   padding-bottom: 2.4rem
@@ -62,16 +69,18 @@ body:has(.header--solid)
 .logo
   display: inline-flex
   flex-shrink: 0
-  color: currentColor
+  color: inherit
 
 .logo__icon
   display: block
   width: 23.5rem
   height: 2.9rem
+  overflow: visible
+  fill: currentColor
 
 .header__tagline
   max-width: 18.8rem
-  font-size: 1.1rem
+  font-size: 1.3rem
   line-height: 1.18
   font-weight: 400
 
