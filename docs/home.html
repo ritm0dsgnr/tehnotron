@@ -40,8 +40,8 @@
       }
     }
   </style>
-  <script type="module" crossorigin src="/tehnotron/assets/main-Ve_UDaT8.js"></script>
-  <link rel="stylesheet" crossorigin href="/tehnotron/assets/main-B4ICXGOP.css">
+  <script type="module" crossorigin src="/tehnotron/assets/main-DrM7Ll04.js"></script>
+  <link rel="stylesheet" crossorigin href="/tehnotron/assets/main-BCYcoY94.css">
 </head>
 
   <body data-page="home">
@@ -185,7 +185,7 @@
           <div class="hero__media" data-hero-media></div>
           <div class="hero__overlay" aria-hidden="true"></div>
           <div class="container hero__body">
-            <h1 class="hero__title">
+            <h1 class="hero__title is-hidden" data-hero-title hidden aria-hidden="true">
               <span class="hero__title-line" data-hero-line data-hero-intro="1">Полный</span>
               <span class="hero__title-line" data-hero-line data-hero-intro="2">цикл разработки продукта</span>
             </h1>
@@ -263,33 +263,42 @@
                 <a class="directions__hit" href="products.html"><span class="visually-hidden">Подробнее</span></a>
                 <div class="directions__visual">
                   <div class="directions__photo is-active" data-directions-photo>
-                    <img src="/tehnotron/img/04.png" alt="" width="771" height="298" />
+                    <img src="/tehnotron/img/directions/01.png" alt="" width="655" height="449" />
                   </div>
                   <div class="directions__photo" data-directions-photo>
-                    <img src="/tehnotron/img/05.png" alt="" width="802" height="779" />
+                    <img src="/tehnotron/img/directions/02.png" alt="" width="771" height="299" />
                   </div>
                   <div class="directions__photo" data-directions-photo>
-                    <img src="/tehnotron/img/06.png" alt="" width="802" height="779" />
+                    <img src="/tehnotron/img/directions/03.png" alt="" width="656" height="554" />
+                  </div>
+                  <div class="directions__photo" data-directions-photo>
+                    <img src="/tehnotron/img/directions/04.png" alt="" width="656" height="656" />
                   </div>
                 </div>
                 <div class="directions__copy">
                   <div class="directions__track" data-directions-track>
                     <article class="direction" data-directions-panel>
                       <p class="direction__num" data-directions-num></p>
-                      <h3 class="direction__name">Принадлежности кабины</h3>
-                      <p class="direction__text">Изготавливаем оригинальную продукцию для КАМАЗ серии К3 и К5, для УРАЛ</p>
+                      <h3 class="direction__name">Оперение<br />кабины</h3>
+                      <p class="direction__text">Производим оригинальные элементы экстерьера (оперения кабин) для коммерческого грузового транспорта</p>
                       <span class="btn btn--dark" aria-hidden="true">Подробнее</span>
                     </article>
                     <article class="direction" data-directions-panel>
                       <p class="direction__num" data-directions-num></p>
-                      <h3 class="direction__name">системы охлаждения</h3>
-                      <p class="direction__text">В линейке – вязкостные и электромагнитные муфты, вентиляторы в сборе и комплектующие</p>
+                      <h3 class="direction__name">Принадлежности кабины</h3>
+                      <p class="direction__text">Изготавливаем оригинальные изделия интерьера (принадлежности кабины) для коммерческого грузового транспорта</p>
                       <span class="btn btn--dark" aria-hidden="true">Подробнее</span>
                     </article>
                     <article class="direction" data-directions-panel>
                       <p class="direction__num" data-directions-num></p>
                       <h3 class="direction__name">тягово-сцепные устройства</h3>
-                      <p class="direction__text">Производим тягово-сцепные устройства с расчетным тяговым усилием от 70 кН до 220 кН</p>
+                      <p class="direction__text">Производим тягово-сцепные устройства с&nbsp;расчетным тяговым усилием от&nbsp;70&nbsp;кН до&nbsp;220&nbsp;кН</p>
+                      <span class="btn btn--dark" aria-hidden="true">Подробнее</span>
+                    </article>
+                    <article class="direction" data-directions-panel>
+                      <p class="direction__num" data-directions-num></p>
+                      <h3 class="direction__name">системы<br />охлаждения</h3>
+                      <p class="direction__text">В линейке – вязкостные и электромагнитные муфты, вентиляторы в сборе и комплектующие</p>
                       <span class="btn btn--dark" aria-hidden="true">Подробнее</span>
                     </article>
                   </div>
@@ -307,20 +316,40 @@
         </div>
         <div class="partners__marquee">
           <div class="partners__track">
-            <div class="partners__group">
-              <img class="partners__logo" src="/tehnotron/svg/partner-add.svg" alt="ADD Awards" width="185" height="85" />
-              <img class="partners__logo" src="/tehnotron/svg/partner-forbes.svg" alt="Forbes" width="201" height="85" />
-              <img class="partners__logo" src="/tehnotron/svg/partner-officenext.svg" alt="OfficeNext" width="296" height="85" />
-              <img class="partners__logo" src="/tehnotron/img/07.png" alt="РД Премия" width="201" height="85" />
-              <img class="partners__logo" src="/tehnotron/img/08.png" alt="Дизайн + Здоровье" width="201" height="75" />
-            </div>
-            <div class="partners__group" aria-hidden="true">
-              <img class="partners__logo" src="/tehnotron/svg/partner-add.svg" alt="" width="185" height="85" />
-              <img class="partners__logo" src="/tehnotron/svg/partner-forbes.svg" alt="" width="201" height="85" />
-              <img class="partners__logo" src="/tehnotron/svg/partner-officenext.svg" alt="" width="296" height="85" />
-              <img class="partners__logo" src="/tehnotron/img/07.png" alt="" width="201" height="85" />
-              <img class="partners__logo" src="/tehnotron/img/08.png" alt="" width="201" height="75" />
-            </div>
+            <ul class="partners__list">
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/ural.png" alt="Урал" width="200" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/maz.png" alt="МАЗ" width="96" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/kompas.png" alt="Компас" width="292" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/gaz.png" alt="ГАЗ" width="138" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/nefaz.png" alt="NEFAZ" width="254" height="104" />
+              </li>
+            </ul>
+            <ul class="partners__list partners__list--clone" aria-hidden="true">
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/ural.png" alt="" width="200" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/maz.png" alt="" width="96" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/kompas.png" alt="" width="292" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/gaz.png" alt="" width="138" height="104" />
+              </li>
+              <li class="partners__item">
+                <img class="partners__logo" src="/tehnotron/img/partners/nefaz.png" alt="" width="254" height="104" />
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -332,7 +361,7 @@
               <img src="/tehnotron/img/15.jpg" alt="" width="1024" height="533" />
             </div>
             <div class="resources__photo" data-resources-photo>
-              <img src="/tehnotron/img/16.jpg" alt="" width="1024" height="532" />
+              <img src="/tehnotron/img/16.jpg" alt="" width="1024" height="533" />
             </div>
             <div class="resources__photo" data-resources-photo>
               <img src="/tehnotron/img/14.jpg" alt="" width="1024" height="532" />
@@ -352,19 +381,19 @@
                 <article class="resources__slide is-active" data-resources-slide>
                   <p class="resources__count" data-resources-count></p>
                   <h3 class="resources__name">Окрасочное производство</h3>
-                  <p class="resources__text">В производстве задействованы две робототизированные линии</p>
+                  <p class="resources__text">Наше производство оснащено двумя роботизированными линиями</p>
                   <a class="btn btn--ghost" href="#">Подробнее</a>
                 </article>
                 <article class="resources__slide" data-resources-slide>
                   <p class="resources__count" data-resources-count></p>
                   <h3 class="resources__name">Механообработка</h3>
-                  <p class="resources__text">Парк оборудования справляется с разными задачами — от сложной обработки до лазерной маркировки</p>
+                  <p class="resources__text">В&nbsp;технологическом парке – фрезерные станки с&nbsp;ЧПУ: от&nbsp;4‑осевых до&nbsp;пятикоординатных</p>
                   <a class="btn btn--ghost" href="#">Подробнее</a>
                 </article>
                 <article class="resources__slide" data-resources-slide>
                   <p class="resources__count" data-resources-count></p>
                   <h3 class="resources__name">SMC прессование</h3>
-                  <p class="resources__text">Прессы мощностью от 100 т до 500 т выполняют высокоточную гибку разных металлов</p>
+                  <p class="resources__text">Прессовое оборудование с&nbsp;усилием от&nbsp;250 до&nbsp;2&nbsp;500&nbsp;т.с. позволяет выпускать изделия для&nbsp;интерьера и&nbsp;экстерьера</p>
                   <a class="btn btn--ghost" href="#">Подробнее</a>
                 </article>
               </div>

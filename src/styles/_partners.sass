@@ -16,37 +16,39 @@
 
 .partners__marquee
   width: 100%
-  overflow: hidden
 
 .partners__track
   display: flex
-  width: max-content
-  will-change: transform
-  animation: partners-marquee 40s linear infinite
+  width: 100%
 
-.partners__group
+.partners__list
   display: flex
-  flex-shrink: 0
   align-items: center
-  gap: 15rem
-  padding-right: 15rem
+  justify-content: space-between
+  gap: 4rem
+  box-sizing: border-box
+  width: 100%
+  margin: 0
+  padding: 0 10rem
+  list-style: none
+
+.partners__list--clone
+  display: none
+
+.partners__item
+  display: flex
+  align-items: center
+  justify-content: center
+  flex: 0 0 auto
 
 .partners__logo
   display: block
-  flex-shrink: 0
-  height: 8.5rem
+  height: 10.4rem
   width: auto
   object-fit: contain
-
-.partners__marquee:hover .partners__track
-  animation-play-state: paused
 
 @keyframes partners-marquee
   from
     transform: translate3d(0, 0, 0)
   to
     transform: translate3d(-50%, 0, 0)
-
-@media (prefers-reduced-motion: reduce)
-  .partners__track
-    animation: none

@@ -57,6 +57,10 @@
   text-transform: uppercase
   text-align: left
 
+  &.is-hidden,
+  &[hidden]
+    display: none
+
 .hero__title-line
   display: block
 
@@ -64,6 +68,7 @@
   display: flex
   align-items: flex-end
   gap: 4rem
+  margin-top: auto
   margin-left: auto
   width: 107rem
   max-width: 100%

@@ -122,7 +122,7 @@
     margin-bottom: 0
 
   .partners__logo
-    height: 8.5rem
+    height: 10.4rem
 
   .resources
     height: 75rem
@@ -974,16 +974,19 @@
     max-width: 51rem
 
   .direction__text
-    max-width: 51rem
+    max-width: 64rem
 
   .directions__visual
-    width: 46.1rem
-    max-width: 100%
-    height: 45.1rem
+    width: 100%
+    max-width: 46.1rem
+    height: auto
+    aspect-ratio: 1 / 1
     justify-self: start
+    align-self: center
 
   .directions__photo img
-    object-position: left center
+    object-fit: contain
+    object-position: center
 
   .partners
     padding-top: 7rem
@@ -995,7 +998,7 @@
     margin-bottom: 0
 
   .partners__logo
-    height: 8.5rem
+    height: 10.4rem
 
   .resources
     height: 130rem
@@ -2024,6 +2027,9 @@
     overflow: visible
 
   .directions__track
+    display: flex
+    flex-direction: column
+    gap: 8rem
     transform: none !important
     will-change: auto
 
@@ -2031,7 +2037,7 @@
     height: auto !important
     min-height: 0
     padding: 0
-    margin: 0 0 3.8rem
+    margin: 0
     justify-content: flex-start
     align-items: flex-start
     gap: 0
@@ -2040,34 +2046,21 @@
   .direction .directions__photo
     position: relative
     inset: auto
-    width: calc(100% + 1rem)
+    width: 100%
     max-width: none
-    height: 36.1rem
-    margin: 0 -0.5rem 1rem
+    height: auto
+    aspect-ratio: 1 / 1
+    margin: 0 0 2rem
     opacity: 1 !important
     visibility: visible
     will-change: auto
     overflow: hidden
     background: var(--color-bg-mute)
 
-  .direction:nth-child(2)
-    margin-bottom: 5.3rem
-
-  .direction:nth-child(2) .directions__photo
-    height: 34.5rem
-    margin-bottom: 1.8rem
-
-  .direction:nth-child(3)
-    margin-bottom: 0
-
-  .direction:nth-child(3) .directions__photo
-    height: 31.5rem
-    margin-bottom: 3.3rem
-
   .direction .directions__photo img
     width: 100%
     height: 100%
-    object-fit: cover
+    object-fit: contain
     object-position: center
 
   .direction__num
@@ -2084,7 +2077,7 @@
 
   .direction__text
     max-width: 29.9rem
-    margin-bottom: 6.1rem
+    margin-bottom: 4rem
     font-size: 1.8rem
     text-align: left
 
@@ -2095,7 +2088,7 @@
     align-self: flex-start
 
   .directions__more
-    margin-top: 1rem
+    margin-top: 10rem
     font-size: 1.4rem
     line-height: 1.8rem
 
@@ -2107,7 +2100,7 @@
       padding-bottom: 0.2rem
 
   .partners
-    padding-top: 0
+    padding-top: 10rem
     padding-bottom: 15rem
 
   .partners__title
@@ -2115,12 +2108,50 @@
     padding-bottom: 7rem
     margin-bottom: 0
 
-  .partners__group
+  .partners__marquee
+    overflow: hidden
+
+  .partners__track
+    width: max-content
+    will-change: transform
+    animation: partners-marquee 28s linear infinite
+
+  .partners__list
+    flex-wrap: nowrap
+    justify-content: flex-start
     gap: 8rem
+    width: max-content
+    padding: 0
     padding-right: 8rem
 
+  .partners__list--clone
+    display: flex
+
+  .partners__item
+    flex: 0 0 auto
+
   .partners__logo
-    height: 7.6rem
+    height: 7.2rem
+
+  .partners__marquee:hover .partners__track
+    animation-play-state: paused
+
+  @media (prefers-reduced-motion: reduce)
+    .partners__track
+      animation: none
+      flex-wrap: wrap
+      width: 100%
+      justify-content: center
+
+    .partners__list
+      flex-wrap: wrap
+      justify-content: center
+      width: 100%
+      padding: 0 3rem
+      gap: 3.2rem 4rem
+
+    .partners__list--clone
+      display: none
 
   .resources
     height: 68.6rem
@@ -2175,7 +2206,8 @@
 
   .resources__slide
     position: relative
-    max-width: 31.2rem
+    max-width: none
+    width: 100%
     transform: none !important
 
   .resources__slide.is-active
@@ -2193,10 +2225,11 @@
     margin-bottom: 2rem
     font-size: 2.4rem
     line-height: 1.3
-    max-width: 31.2rem
+    max-width: none
 
   .resources__text
-    max-width: 22rem
+    max-width: none
+    width: 100%
     margin-bottom: 3rem
     font-size: 1.8rem
     opacity: 0.7

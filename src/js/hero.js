@@ -2,12 +2,14 @@ import gsap from "gsap";
 
 const BASE = import.meta.env.BASE_URL;
 
+// hideTitle — флаг для админки: скрыть заголовок слайда (чекбокс «Убрать заголовок»).
 const SLIDES = [
   {
     type: "video",
     src: `${BASE}video/hero.mp4`,
     poster: `${BASE}img/01.jpg`,
     title: ["Полный", "цикл разработки продукта"],
+    hideTitle: true,
     lead: "С внедрением технологий - от идеи до серийного производства",
     href: "#resources",
   },
@@ -15,6 +17,7 @@ const SLIDES = [
     type: "image",
     src: `${BASE}img/02.jpg`,
     title: ["внимание", "к каждой детали"],
+    hideTitle: false,
     lead: "Строгий контроль качества на всех жизненных циклах продукции",
     href: "#resources",
   },
@@ -25,6 +28,7 @@ export function initHero() {
   if (!root) return;
 
   const media = root.querySelector("[data-hero-media]");
+  const titleEl = root.querySelector("[data-hero-title]");
   const lineEls = [...root.querySelectorAll("[data-hero-line]")];
   const leadEl = root.querySelector("[data-hero-lead]");
   const btnEl = root.querySelector("[data-hero-btn]");
@@ -36,7 +40,7 @@ export function initHero() {
     (a, b) => Number(a.getAttribute("data-hero-intro")) - Number(b.getAttribute("data-hero-intro")),
   );
 
-  if (!media || !leadEl || !btnEl || !actionsEl || !progressEl || !prevBtn || !nextBtn) return;
+  if (!media || !titleEl || !leadEl || !btnEl || !actionsEl || !progressEl || !prevBtn || !nextBtn) return;
 
   let index = 0;
   let busy = false;
@@ -152,16 +156,28 @@ export function initHero() {
       .to(prev, { opacity: 0 }, 0);
   };
 
+  const contentEls = (slide) => {
+    const els = [];
+    if (!slide.hideTitle) els.push(...lineEls);
+    els.push(leadEl, actionsEl);
+    return els;
+  };
+
   const applyCopy = (slide) => {
+    const hide = Boolean(slide.hideTitle);
     lineEls.forEach((el, i) => {
-      el.textContent = slide.title[i] || "";
+      el.textContent = slide.title?.[i] || "";
     });
+    titleEl.classList.toggle("is-hidden", hide);
+    titleEl.toggleAttribute("hidden", hide);
+    titleEl.setAttribute("aria-hidden", hide ? "true" : "false");
     leadEl.textContent = slide.lead;
     btnEl.textContent = "Подробнее";
     btnEl.setAttribute("href", slide.href || "#resources");
   };
 
   const showSlide = async (next, { animate } = { animate: true }) => {
+    const prevSlide = SLIDES[index];
     const slide = SLIDES[((next % SLIDES.length) + SLIDES.length) % SLIDES.length];
     index = ((next % SLIDES.length) + SLIDES.length) % SLIDES.length;
 
@@ -173,16 +189,17 @@ export function initHero() {
     }
 
     busy = true;
-    const content = [...lineEls, leadEl, actionsEl];
+    const outgoing = contentEls(prevSlide);
+    const incoming = contentEls(slide);
 
-    await gsap.to(content, { opacity: 0, duration: 0.28, stagger: 0.04, ease: "power2.out" });
+    await gsap.to(outgoing, { opacity: 0, duration: 0.28, stagger: 0.04, ease: "power2.out" });
     applyCopy(slide);
     setProgress(0);
-    gsap.set(content, { opacity: 0, y: 20 });
+    gsap.set(incoming, { opacity: 0, y: 20 });
 
     await Promise.all([
       mountSlide(slide, { fade: true }),
-      gsap.to(content, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "power2.out" }),
+      gsap.to(incoming, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "power2.out" }),
     ]);
 
     busy = false;
@@ -199,13 +216,17 @@ export function initHero() {
   applyCopy(SLIDES[0]);
   mountSlide(SLIDES[0], { fade: false });
 
+  const introVisible = SLIDES[0].hideTitle
+    ? introEls.filter((el) => !titleEl.contains(el))
+    : introEls;
+
   if (reduce) {
-    gsap.set(introEls, { opacity: 1, y: 0 });
+    gsap.set(introVisible, { opacity: 1, y: 0 });
     return;
   }
 
-  gsap.set(introEls, { opacity: 0, y: 20 });
-  gsap.to(introEls, {
+  gsap.set(introVisible, { opacity: 0, y: 20 });
+  gsap.to(introVisible, {
     opacity: 1,
     y: 0,
     duration: 0.65,
