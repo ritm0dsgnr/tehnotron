@@ -1,0 +1,203 @@
+body[data-page="quality"]
+  background: #efefef
+  overflow-x: hidden
+
+.quality-hero
+  position: relative
+  width: 100%
+  height: 100vh
+  color: var(--color-white)
+  overflow: hidden
+  background: var(--color-black)
+  isolation: isolate
+
+.quality-hero__media,
+.quality-hero__overlay
+  position: absolute
+  inset: 0
+
+.quality-hero__media
+  z-index: 0
+
+  picture
+    position: absolute
+    inset: 0
+
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    object-position: center
+
+.quality-hero__overlay
+  z-index: 1
+  background: rgba(0, 0, 0, 0.3)
+  pointer-events: none
+
+.quality-hero__body
+  position: relative
+  z-index: 2
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  height: 100%
+  width: 192rem
+  max-width: 100%
+  margin-left: auto
+  margin-right: auto
+  padding: 14.9rem 3rem 10rem
+  box-sizing: border-box
+
+.quality-hero__title
+  margin: 0
+  max-width: 82.4rem
+  font-size: 7.6rem
+  line-height: 1.3
+  font-weight: 700
+  text-transform: uppercase
+
+.quality-hero__lead
+  margin: 0 9.2rem 0 auto
+  width: 53.5rem
+  max-width: 100%
+
+.quality-hero__lead-title
+  margin: 0 0 5rem
+  width: 53.5rem
+  max-width: 100%
+  font-size: 3.2rem
+  line-height: 1.4
+  font-weight: 400
+
+.quality-hero__lead-text
+  margin: 0
+  width: 51.2rem
+  max-width: 100%
+  font-size: 2.4rem
+  line-height: 1.4
+  font-weight: 400
+
+.quality-blocks
+  background: var(--color-white)
+
+.quality-block
+  display: grid
+  grid-template-columns: 1fr 1fr
+  min-height: 100rem
+  background: var(--color-white)
+  color: var(--color-text)
+
+.quality-block__media
+  position: relative
+  overflow: hidden
+  background: #111
+  min-height: 100rem
+
+  > img:first-child
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    object-position: center
+
+.quality-block__num
+  position: absolute
+  top: 4rem
+  left: 3rem
+  width: auto
+  height: 39.9rem
+  pointer-events: none
+  z-index: 1
+  object-fit: contain
+  object-position: left top
+
+.quality-block__content
+  display: flex
+  flex-direction: column
+  justify-content: flex-start
+  padding: 8rem 7rem 8rem 7rem
+  box-sizing: border-box
+
+.quality-block--media-left .quality-block__content
+  padding-left: 7rem
+  padding-right: 7.3rem
+
+.quality-block--media-right .quality-block__content
+  padding-left: 7rem
+  padding-right: 7rem
+
+.quality-block__title
+  margin: 0 0 5rem
+  max-width: 71.7rem
+  font-size: 3.2rem
+  line-height: 1.4
+  font-weight: 400
+
+.quality-block__list
+  margin: 0
+  padding: 0
+  list-style: none
+  max-width: 73.9rem
+
+  li
+    position: relative
+    margin: 0 0 2rem
+    padding-left: 2.5rem
+    font-size: 1.6rem
+    line-height: 1.4
+    font-weight: 400
+
+    &::before
+      content: ""
+      position: absolute
+      top: 0.8rem
+      left: 0
+      width: 0.5rem
+      height: 0.5rem
+      border-radius: 50%
+      background: currentColor
+
+    &:last-child
+      margin-bottom: 0
+
+.quality-certs
+  width: 192rem
+  max-width: 100%
+  margin-left: auto
+  margin-right: auto
+  padding: 8rem 3rem 14.5rem
+  box-sizing: border-box
+  background: #efefef
+
+.quality-certs__group
+  display: grid
+  grid-template-columns: 47.7rem 1fr
+  gap: 3rem 4.2rem
+  align-items: start
+
+  + .quality-certs__group
+    margin-top: 15rem
+
+.quality-certs__title
+  margin: 0
+  max-width: 50.7rem
+  font-size: 3.2rem
+  line-height: 1.4
+  font-weight: 400
+  color: var(--color-text)
+
+.quality-certs__grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 45.4rem))
+  gap: 2.1rem
+  justify-content: end
+
+  img
+    display: block
+    width: 100%
+    height: auto
+    background: var(--color-white)
+
+  img:nth-child(3)
+    grid-column: 1
