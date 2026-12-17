@@ -1,0 +1,88 @@
+<!-- data: {"title":"Поставщикам Технотрон","page":"suppliers","header":"over"} -->
+<!doctype html>
+<html lang="ru">
+  {{> head}}
+  <body data-page="{{page}}">
+    {{> header}}
+    <main>
+      <section class="suppliers-intro is-fixed-media" data-suppliers-intro>
+        <div class="suppliers-intro__place" aria-hidden="true"></div>
+        <div class="suppliers-intro__sticky" aria-hidden="true">
+          <div class="suppliers-intro__media">
+            <img src="/img/suppliers/hero.jpg?v=3" alt="" width="1920" height="1000" />
+          </div>
+          <div class="suppliers-intro__overlay"></div>
+          <div class="suppliers-intro__lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="suppliers-intro__flow">
+          <h1 class="suppliers-intro__title">Поставщикам</h1>
+          <ul class="suppliers-intro__list">
+            <li class="suppliers-intro__item suppliers-intro__item--c1 suppliers-intro__item--r1">
+              скидки<br />оптовикам
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c3 suppliers-intro__item--r1">
+              стаж на&nbsp;рынке<br />20+ лет
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c4 suppliers-intro__item--r2">
+              Гарантии<br />производителя
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c2 suppliers-intro__item--r3">
+              возможность поставок<br />индивидуальных заказов
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c1 suppliers-intro__item--r4">
+              опыт работы с&nbsp;100+<br />компаниями
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c3 suppliers-intro__item--r5">
+              своя система качества,<br />что гарантирует товар<br />без&nbsp;брака
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c1 suppliers-intro__item--r6">
+              персональный менеджер<br />для&nbsp;оперативного решения<br />вопросов
+            </li>
+            <li class="suppliers-intro__item suppliers-intro__item--c4 suppliers-intro__item--r7">
+              без&nbsp;посредников<br />и&nbsp;переплат
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {{> partners}}
+
+      <section class="suppliers-copy">
+        <div class="suppliers-copy__inner">
+          <p>
+            Система качества предприятия начиная с&nbsp;проектирования продукции и&nbsp;вплоть до&nbsp;ее
+            выпуска соответствует требованиям международных стандартов ISO&nbsp;9001, IATF&nbsp;16949 и&nbsp;национального
+            стандарта ГОСТ&nbsp;Р&nbsp;58139-2024 ежегодно подтверждается независимым органом по&nbsp;сертификации
+            United Registrar of&nbsp;Systems Ltd. (URS Certification). Предприятие АО&nbsp;«ПТФК «Технотрон»
+            ожидает от&nbsp;своих партнеров взаимовыгодного ценового предложения, своевременной доставки,
+            соответствия поставляемой продукции и&nbsp;услуг самым высоким требованиям качества, безопасности,
+            экологичности. Поэтому работа с&nbsp;поставщиками построена согласно «Процессу решения проблем
+            по&nbsp;качеству 8D».
+          </p>
+          <p>
+            Четкое выполнение процессов системы менеджмента качества позволяет непрерывно повышать
+            эффективность использования ресурсов и&nbsp;качество выпускаемой продукции. Отличные сырьевые
+            ресурсы, современное производственное оборудование, квалифицированный персонал, строгий контроль
+            культуры производства гарантирует высокое качество производимой продукции.
+          </p>
+          <p>
+            Мы уделяем основное внимание качеству, качеству всей системы АО&nbsp;«ПТФК «Технотрон» в&nbsp;целом
+            и&nbsp;каждому его компоненту.
+          </p>
+        </div>
+      </section>
+
+      {{> cta}}
+    </main>
+    {{> footer}}
+    {{> request}}
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

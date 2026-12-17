@@ -122,7 +122,7 @@
     margin-bottom: 0
 
   .partners__logo
-    height: 10.4rem
+    height: 17.2rem
 
   .resources
     height: 75rem
@@ -922,6 +922,92 @@
   .request__panel
     width: 65rem
 
+  .suppliers-intro
+    min-height: 160rem
+
+  .suppliers-intro__flow
+    width: 144rem
+    min-height: 160rem
+    padding: 0 0 12rem
+
+  .suppliers-intro__lines
+    max-width: 144rem
+
+  .suppliers-intro__lines span
+    top: 7rem
+
+    &:nth-child(1)
+      left: 3rem
+
+    &:nth-child(2)
+      left: 36rem
+
+    &:nth-child(3)
+      left: 72rem
+
+    &:nth-child(4)
+      left: 108rem
+
+    &:nth-child(5)
+      right: 3rem
+      left: auto
+
+  .suppliers-intro__title
+    top: 12rem
+    left: 3rem
+    max-width: 100rem
+    font-size: 5.2rem
+
+  .suppliers-intro__list
+    min-height: 145rem
+
+  .suppliers-intro__item
+    max-width: 48rem
+    font-size: 3.2rem
+
+  .suppliers-intro__item--c1
+    left: 3rem
+
+  .suppliers-intro__item--c2
+    left: 36rem
+
+  .suppliers-intro__item--c3
+    left: 72rem
+
+  .suppliers-intro__item--c4
+    left: 108rem
+
+  .suppliers-intro__item--r1
+    top: 30.2rem
+
+  .suppliers-intro__item--r2
+    top: 46rem
+
+  .suppliers-intro__item--r3
+    top: 61.7rem
+
+  .suppliers-intro__item--r4
+    top: 77.5rem
+
+  .suppliers-intro__item--r5
+    top: 93.2rem
+
+  .suppliers-intro__item--r6
+    top: 113.2rem
+
+  .suppliers-intro__item--r7
+    top: 133rem
+
+  .suppliers-copy
+    width: 144rem
+    padding: 6rem 10rem 12rem
+
+  .suppliers-copy__inner
+    max-width: 120rem
+
+    p
+      font-size: 2rem
+
 @media (max-width: 1080px)
   .hero__body
     padding-top: 13.4rem
@@ -1066,8 +1152,56 @@
     padding-bottom: 11.9rem
     margin-bottom: 0
 
+  body[data-page="suppliers"] .partners__title-main
+    display: none
+
+  body[data-page="suppliers"] .partners__title-alt
+    display: inline
+
+  .partners__marquee
+    overflow: hidden
+
+  .partners__track
+    width: max-content
+    will-change: transform
+    animation: partners-marquee 28s linear infinite
+
+  .partners__list
+    flex-wrap: nowrap
+    justify-content: flex-start
+    gap: 8rem
+    width: max-content
+    padding: 0
+    padding-right: 8rem
+
+  .partners__list--clone
+    display: flex
+
+  .partners__item
+    flex: 0 0 auto
+
   .partners__logo
-    height: 10.4rem
+    height: 12rem
+
+  .partners__marquee:hover .partners__track
+    animation-play-state: paused
+
+  @media (prefers-reduced-motion: reduce)
+    .partners__track
+      animation: none
+      flex-wrap: wrap
+      width: 100%
+      justify-content: center
+
+    .partners__list
+      flex-wrap: wrap
+      justify-content: center
+      width: 100%
+      padding: 0 3rem
+      gap: 3.2rem 4rem
+
+    .partners__list--clone
+      display: none
 
   .resources
     height: 130rem
@@ -1982,6 +2116,101 @@
   .request__panel
     width: 65rem
 
+  .suppliers-intro
+    min-height: 210rem
+
+  .suppliers-intro__flow
+    width: 108rem
+    min-height: 210rem
+    padding: 0 0 12rem
+
+  .suppliers-intro__lines
+    max-width: 108rem
+
+  .suppliers-intro__lines span
+    top: 9.1rem
+
+    &:nth-child(1)
+      left: 3rem
+
+    &:nth-child(2)
+      left: 36rem
+
+    &:nth-child(3)
+      left: 72rem
+
+    &:nth-child(4)
+      display: none
+
+    &:nth-child(5)
+      right: 3rem
+      left: auto
+
+  .suppliers-intro__title
+    top: 16.6rem
+    left: 3rem
+    max-width: 102rem
+    font-size: 5.6rem
+
+  .suppliers-intro__list
+    min-height: 195rem
+
+  .suppliers-intro__item
+    max-width: 51rem
+    font-size: 3.1rem
+
+  // 1080 lines: 30 / 360 / 720 / 1049
+  .suppliers-intro__item--c1
+    left: 3rem
+
+  .suppliers-intro__item--c2
+    left: 3rem
+
+  .suppliers-intro__item--c3
+    left: 72rem
+
+  .suppliers-intro__item--c4
+    left: 36rem
+
+  .suppliers-intro__item--r1
+    top: 38.2rem
+
+  .suppliers-intro__item--r2
+    top: 61.2rem
+
+  .suppliers-intro__item--r3
+    top: 84.2rem
+
+  .suppliers-intro__item--r4
+    top: 107.2rem
+
+  .suppliers-intro__item--r5
+    top: 130.2rem
+
+  .suppliers-intro__item--r6
+    top: 157.2rem
+
+  .suppliers-intro__item--r7
+    top: 184.2rem
+
+  // 1080: опыт и «без посредников» — линия 720; система — 360
+  .suppliers-intro__item--r4.suppliers-intro__item--c1,
+  .suppliers-intro__item--r7.suppliers-intro__item--c4
+    left: 72rem
+
+  .suppliers-intro__item--r5.suppliers-intro__item--c3
+    left: 36rem
+
+  .suppliers-copy
+    width: 108rem
+    padding: 5rem 4rem 10rem
+
+  .suppliers-copy__inner
+    max-width: 100%
+
+    p
+      font-size: 1.8rem
+
 @media (max-width: 767px)
   .container
     padding-left: 1.5rem
@@ -2258,50 +2487,8 @@
     padding-bottom: 7rem
     margin-bottom: 0
 
-  .partners__marquee
-    overflow: hidden
-
-  .partners__track
-    width: max-content
-    will-change: transform
-    animation: partners-marquee 28s linear infinite
-
-  .partners__list
-    flex-wrap: nowrap
-    justify-content: flex-start
-    gap: 8rem
-    width: max-content
-    padding: 0
-    padding-right: 8rem
-
-  .partners__list--clone
-    display: flex
-
-  .partners__item
-    flex: 0 0 auto
-
   .partners__logo
     height: 7.2rem
-
-  .partners__marquee:hover .partners__track
-    animation-play-state: paused
-
-  @media (prefers-reduced-motion: reduce)
-    .partners__track
-      animation: none
-      flex-wrap: wrap
-      width: 100%
-      justify-content: center
-
-    .partners__list
-      flex-wrap: wrap
-      justify-content: center
-      width: 100%
-      padding: 0 3rem
-      gap: 3.2rem 4rem
-
-    .partners__list--clone
-      display: none
 
   .resources
     height: 68.6rem
@@ -3777,3 +3964,85 @@
 
   .request__success-text
     font-size: 2.4rem
+
+  body[data-page="suppliers"]
+    overflow-x: hidden
+
+  .suppliers-intro
+    min-height: 0
+    overflow: hidden
+
+  .suppliers-intro__place
+    height: 100vh
+
+  .suppliers-intro.is-fixed-media .suppliers-intro__sticky,
+  .suppliers-intro.is-docked-media .suppliers-intro__sticky
+    width: 100%
+    max-width: 100vw
+    left: 0
+    right: 0
+
+  .suppliers-intro__lines
+    display: none
+
+  .suppliers-intro__flow
+    width: 100%
+    max-width: 100%
+    min-height: 0
+    margin-top: -100vh
+    padding: 0 1.5rem 6rem
+
+  .suppliers-intro__title
+    position: relative
+    top: auto
+    left: auto
+    right: auto
+    max-width: none
+    padding-top: 8.1rem
+    margin-bottom: 10rem
+    font-size: 2.8rem
+    line-height: 1.3
+
+  .suppliers-intro__list
+    display: flex
+    flex-direction: column
+    gap: 5rem
+    width: 100%
+    min-height: 0
+    // Figma 375: ~10rem to partners title after last phrase
+    padding: 0 0 10rem
+
+  // Reset desktop/1080 absolute grid (higher specificity than --c/--r)
+  .suppliers-intro__list .suppliers-intro__item,
+  .suppliers-intro__list .suppliers-intro__item--c1,
+  .suppliers-intro__list .suppliers-intro__item--c2,
+  .suppliers-intro__list .suppliers-intro__item--c3,
+  .suppliers-intro__list .suppliers-intro__item--c4,
+  .suppliers-intro__list .suppliers-intro__item--r1,
+  .suppliers-intro__list .suppliers-intro__item--r2,
+  .suppliers-intro__list .suppliers-intro__item--r3,
+  .suppliers-intro__list .suppliers-intro__item--r4,
+  .suppliers-intro__list .suppliers-intro__item--r5,
+  .suppliers-intro__list .suppliers-intro__item--r6,
+  .suppliers-intro__list .suppliers-intro__item--r7,
+  .suppliers-intro__list .suppliers-intro__item--r4.suppliers-intro__item--c1,
+  .suppliers-intro__list .suppliers-intro__item--r5.suppliers-intro__item--c3,
+  .suppliers-intro__list .suppliers-intro__item--r7.suppliers-intro__item--c4
+    position: relative
+    top: auto
+    left: auto
+    right: auto
+    max-width: none
+    width: auto
+    font-size: 2rem
+    line-height: 1.3
+
+  .suppliers-copy
+    width: 100%
+    max-width: 100%
+    padding: 4rem 1.5rem 8rem
+
+  .suppliers-copy__inner p
+    margin-bottom: 1.8rem
+    font-size: 1.8rem
+    line-height: 1.4

@@ -39,6 +39,7 @@ export default defineConfig({
         career: resolve(__dirname, "career.html"),
         about: resolve(__dirname, "about.html"),
         quality: resolve(__dirname, "quality.html"),
+        suppliers: resolve(__dirname, "suppliers.html"),
         services: resolve(__dirname, "services.html"),
         service: resolve(__dirname, "service.html"),
       },
