@@ -1,0 +1,53 @@
+<!-- data: {"title":"Лазерная резка Технотрон","page":"service","header":"over"} -->
+<!doctype html>
+<html lang="ru">
+  {{> head}}
+  <body data-page="{{page}}">
+    {{> header}}
+    <main>
+      <section class="service-hero service-hero--laser">
+        <div class="service-hero__media" aria-hidden="true">
+          <img src="/img/services/02.jpg" alt="" width="1024" height="533" />
+        </div>
+        <div class="service-hero__overlay" aria-hidden="true"></div>
+        <div class="service-hero__body">
+          <h1 class="service-hero__title">Лазерная резка</h1>
+          <div class="service-hero__bottom">
+            <a class="service-hero__scroll" href="#tech" aria-label="К техническим возможностям">{{> icon-scroll}}</a>
+            <p class="service-hero__lead">
+              Осуществляем высокоскоростной лазерный раскрой листового металла с идеальной точностью контура. Широкий диапазон мощностей позволяет нам эффективно работать как с тонким листом, так и с толстостенным прокатом.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-tech" id="tech">
+        <div class="service-tech__lines" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="service-tech__inner">
+          <h2 class="service-tech__title">Технические возможности</h2>
+          <div class="service-tech__grid">
+            <div class="service-tech__gallery" data-service-gallery>
+              <div class="service-tech__stage">
+                <img class="service-tech__photo is-active" src="/img/service/tech.jpg" alt="" width="3449" height="1912" data-service-photo />
+              </div>
+            </div>
+            <div class="service-tech__aside">
+              <ul class="service-tech__list">
+                <li><span>Мощность от 1 до 12 кВт: резка черной стали толщиной до 36 мм, нержавейки</span></li>
+                <li><span>Рабочие столы 1,5х3 м и 2х6 м: обработка крупногабаритных форматов и длинномерных изделий без лишних швов</span></li>
+                <li><span>Качество: чистый рез без грата и окалины, детали не требуют последующей слесарной обработки. Обеспечиваем высокую производительность и минимальный коэффициент отхода материала.</span></li>
+              </ul>
+              <a class="btn btn--outline service-tech__btn" href="#request" data-request-open>Оставить заявку</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {{> cta}}
+    </main>
+    {{> footer}}
+    {{> scripts}}
+  </body>
+</html>

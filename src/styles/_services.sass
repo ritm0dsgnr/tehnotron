@@ -45,7 +45,7 @@ body[data-page="services"]
 .services-hero__title
   margin: 0
   max-width: 129.3rem
-  font-size: 7.6rem
+  font-size: 7.7rem
   line-height: 1.3
   font-weight: 700
   text-transform: uppercase
@@ -63,9 +63,11 @@ body[data-page="services"]
   height: 0.8rem
   margin-left: 1.4rem
   margin-bottom: 0.3rem
-  color: var(--color-white)
-  background: currentColor
-  clip-path: polygon(0 0, 100% 0, 50% 100%)
+
+  svg
+    display: block
+    width: 100%
+    height: 100%
 
 .services-hero__lead
   margin: 0
@@ -95,6 +97,9 @@ body[data-page="services"]
     width: 100%
     height: 100%
     object-fit: cover
+
+.services-item:nth-child(2) .services-item__media img
+  object-position: 82% center
 
 .services-item__shade
   background: rgba(0, 0, 0, 0.3)
@@ -126,7 +131,7 @@ body[data-page="services"]
 .services-item__title
   margin: 0 0 3rem
   max-width: 77.8rem
-  font-size: 4.6rem
+  font-size: 4.7rem
   line-height: 1.3
   font-weight: 700
   text-transform: uppercase

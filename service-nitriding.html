@@ -1,0 +1,53 @@
+<!-- data: {"title":"Азотирование Технотрон","page":"service","header":"over"} -->
+<!doctype html>
+<html lang="ru">
+  {{> head}}
+  <body data-page="{{page}}">
+    {{> header}}
+    <main>
+      <section class="service-hero service-hero--nitriding">
+        <div class="service-hero__media" aria-hidden="true">
+          <img src="/img/services/03.jpg" alt="" width="1024" height="533" />
+        </div>
+        <div class="service-hero__overlay" aria-hidden="true"></div>
+        <div class="service-hero__body">
+          <h1 class="service-hero__title">Азотирование</h1>
+          <div class="service-hero__bottom">
+            <a class="service-hero__scroll" href="#tech" aria-label="К техническим возможностям">{{> icon-scroll}}</a>
+            <p class="service-hero__lead">
+              Предлагаем услуги газового азотирования стали для повышения эксплуатационных характеристик ваших изделий. Процесс происходит в автоматизированной печи, что гарантирует точное соблюдение технологии и предсказуемый результат. Главное преимущество метода — отсутствие деформации, размеры детали остаются неизменными.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-tech" id="tech">
+        <div class="service-tech__lines" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="service-tech__inner">
+          <h2 class="service-tech__title">Технические возможности</h2>
+          <div class="service-tech__grid">
+            <div class="service-tech__gallery" data-service-gallery>
+              <div class="service-tech__stage">
+                <img class="service-tech__photo is-active" src="/img/service/tech.jpg" alt="" width="3449" height="1912" data-service-photo />
+              </div>
+            </div>
+            <div class="service-tech__aside">
+              <ul class="service-tech__list">
+                <li><span>Габариты садки: диаметр до 600 мм, высота до 900 мм — подходит для валов, втулок, шестерен и штамповой оснастки</span></li>
+                <li><span>Технология: рабочая температура 600°C с использованием индивидуальных программ под каждую марку стали</span></li>
+                <li><span>Результат: увеличение поверхностной твердости, повышение износостойкости и защита от коррозии</span></li>
+              </ul>
+              <a class="btn btn--outline service-tech__btn" href="#request" data-request-open>Оставить заявку</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {{> cta}}
+    </main>
+    {{> footer}}
+    {{> scripts}}
+  </body>
+</html>

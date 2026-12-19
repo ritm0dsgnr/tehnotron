@@ -23,6 +23,16 @@ body[data-page="service"]
     width: 100%
     height: 100%
     object-fit: cover
+    object-position: 72% center
+
+.service-hero--laser .service-hero__media img
+  object-position: 82% center
+
+.service-hero--nitriding .service-hero__media img
+  object-position: center
+
+.service-hero--machining .service-hero__media img
+  object-position: 68% center
 
 .service-hero__overlay
   z-index: 1
@@ -45,7 +55,7 @@ body[data-page="service"]
 .service-hero__title
   margin: 0
   max-width: 129.3rem
-  font-size: 7.6rem
+  font-size: 7.7rem
   line-height: 1.3
   font-weight: 700
   text-transform: uppercase
@@ -63,9 +73,11 @@ body[data-page="service"]
   height: 0.8rem
   margin-left: 1.4rem
   margin-bottom: 0.3rem
-  color: var(--color-white)
-  background: currentColor
-  clip-path: polygon(0 0, 100% 0, 50% 100%)
+
+  svg
+    display: block
+    width: 100%
+    height: 100%
 
 .service-hero__lead
   margin: 0
@@ -117,7 +129,7 @@ body[data-page="service"]
 .service-tech__title
   margin: 0 0 10rem
   max-width: 129.3rem
-  font-size: 7.6rem
+  font-size: 7.7rem
   line-height: 1.3
   font-weight: 700
   text-transform: uppercase
@@ -199,6 +211,10 @@ body[data-page="service"]
     &:last-child
       border-bottom: 0.1rem solid var(--color-line)
 
+  span
+    display: block
+    max-width: 62rem
+
 .service-tech__note
   margin: 3.1rem 0 5rem
   max-width: 86.7rem
@@ -211,5 +227,6 @@ body[data-page="service"]
     text-decoration: underline
 
 .service-tech__btn
+  margin-top: 5rem
   min-width: 23.3rem
   padding: 2.1rem 3.6rem

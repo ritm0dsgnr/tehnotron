@@ -1,4 +1,78 @@
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+function initCareerWork() {
+  const root = document.querySelector("[data-career-work]");
+  if (!root) return;
+
+  const slides = gsap.utils.toArray(root.querySelectorAll("[data-career-work-slide]"));
+  if (slides.length < 2) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("is-static");
+    slides.forEach((slide) => slide.classList.add("is-active"));
+    return;
+  }
+
+  root.classList.add("is-scroll-driven");
+
+  const steps = slides.length - 1;
+  const rise = () => Math.min(120, window.innerHeight * 0.1);
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("is-active", i === 0);
+    gsap.set(slide, {
+      autoAlpha: i === 0 ? 1 : 0,
+      y: i === 0 ? 0 : rise(),
+      zIndex: i + 1,
+    });
+  });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: root,
+      start: "top top",
+      end: () => `+=${steps * window.innerHeight}`,
+      pin: true,
+      scrub: 0.5,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const index = Math.min(steps, Math.round(self.progress * steps));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("is-active", i === index);
+        });
+      },
+    },
+  });
+
+  slides.forEach((slide, i) => {
+    if (i === 0) return;
+    tl.to(
+      slides[i - 1],
+      { autoAlpha: 0, y: () => -rise() * 0.4, duration: 1, ease: "none" },
+      i - 1,
+    );
+    tl.fromTo(
+      slide,
+      { autoAlpha: 0, y: () => rise() },
+      { autoAlpha: 1, y: 0, duration: 1, ease: "none", immediateRender: false },
+      i - 1,
+    );
+  });
+
+  const spacer = root.parentElement;
+  if (spacer?.classList.contains("pin-spacer") && root.id) {
+    spacer.id = root.id;
+    root.removeAttribute("id");
+  }
+
+  const refresh = () => ScrollTrigger.refresh();
+  window.addEventListener("load", refresh, { once: true });
+  if (document.fonts?.ready) document.fonts.ready.then(refresh);
+}
 
 function initCareerMedia() {
   const root = document.querySelector("[data-career-media]");
@@ -38,6 +112,7 @@ function initCareerMedia() {
 }
 
 export function initCareer() {
+  initCareerWork();
   initCareerMedia();
 
   const root = document.querySelector("[data-career-events]");
